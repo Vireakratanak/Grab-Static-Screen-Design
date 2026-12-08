@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#008c58">
+    <title>Grab Plans</title>
+    <link rel="stylesheet" href="/styles.css?v=2">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="phone-status" aria-label="Phone status bar">
+          <time id="status-time">9:41</time>
+          <div class="status-icons" aria-label="Mobile network, Wi-Fi, battery 82 percent">
+            <svg class="signal-icon" viewBox="0 0 18 16" aria-hidden="true">
+              <path d="M1 14h2V11H1zm4 0h2V8H5zm4 0h2V5H9zm4 0h2V2h-2z" fill="currentColor"/>
+            </svg>
+            <svg class="wifi-icon" viewBox="0 0 20 16" aria-hidden="true">
+              <path d="M1 4.5a14 14 0 0 1 18 0M4.5 8a8.5 8.5 0 0 1 11 0M8 11.5a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="10" cy="14.5" r="1.2" fill="currentColor"/>
+            </svg>
+            <span class="battery-icon" aria-hidden="true">
+              <span class="battery-level"></span>
+              <span class="battery-percent">82</span>
+            </span>
+          </div>
+        </div>
+        <div class="top-row">
+          <a class="brand" href="/" aria-label="Grab Plans home">grab<span>.</span></a>
+          <button class="avatar" aria-label="Profile">G</button>
+        </div>
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="service-search" type="search" placeholder="Search services" autocomplete="off">
+        </label>
+        <div class="location-line"><span class="location-dot"></span> Delivering to <strong>Home</strong><span aria-hidden="true">⌄</span></div>
+      </header>
+
+      <main>
+        <section class="service-grid" aria-label="Services">
+          <button class="service-tile" data-service="Food"><span class="service-icon food">🍜</span><span>Food</span></button>
+          <button class="service-tile" data-service="Express"><span class="service-icon express">📦</span><span>Express</span></button>
+          <button class="service-tile" data-service="Mart"><span class="service-icon mart">🛒</span><span>Mart</span></button>
+          <button class="service-tile" data-service="Ride"><span class="service-icon ride">🚘</span><span>Ride</span></button>
+          <button class="service-tile" data-service="Ride"><span class="service-icon bike">🛵</span><span>Bike</span></button>
+          <button class="service-tile" data-service="Ride"><span class="service-icon tuk">🛺</span><span>TukTuk</span></button>
+          <button class="service-tile" data-service="Ride"><span class="service-icon later">🗓️</span><span>Ride later</span></button>
+          <button class="service-tile" data-service="Ride"><span class="service-icon go">📍</span><span>GoNow</span></button>
+        </section>
+
+        <section class="shortcuts" aria-label="Quick actions">
+          <button class="shortcut" id="pay-button">
+            <span><small>View</small><strong>GRABPAY</strong></span>
+            <span class="shortcut-icon pay-icon">G</span>
+          </button>
+          <button class="shortcut" id="schedule-button">
+            <span><small>Schedule</small><strong>Plan a ride</strong></span>
+            <span class="shortcut-icon calendar-icon" aria-hidden="true">▦</span>
+          </button>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <h1>Request Now</h1>
+            <span class="heading-arrow" aria-hidden="true">›</span>
+            <button class="text-button" id="see-plans">My plans <span id="plan-count">0</span></button>
+          </div>
+          <button class="hero-card" id="request-ride">
+            <span class="hero-copy">
+              <span class="eyebrow">YOUR DAY, ON THE MOVE</span>
+              <strong>Where to next?</strong>
+              <span>Get a ride in just a few taps.</span>
+              <span class="hero-cta">Book a ride <b aria-hidden="true">→</b></span>
+            </span>
+            <span class="hero-art" aria-hidden="true">
+              <span class="sun"></span><span class="road"></span>
+              <span class="car">🚙</span><span class="pin">●</span>
+            </span>
+          </button>
+        </section>
+
+        <section class="section-block explore-block">
+          <div class="section-heading"><h2>Explore more</h2><span class="muted">Made for your day</span></div>
+          <div class="promo-grid">
+            <button class="promo-card" data-service="Food">
+              <span class="promo-art seafood" aria-hidden="true">🦐 🐟 🦀</span>
+              <strong>Something delicious</strong><small>Find your next favorite meal</small>
+            </button>
+            <button class="promo-card" data-service="Mart">
+              <span class="promo-art market" aria-hidden="true">🥬 🥑 🍋</span>
+              <strong>Fresh picks, fast</strong><small>Everyday essentials delivered</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="section-block plans-block" id="plans-section">
+          <div class="section-heading"><h2>Your plans</h2><span class="muted">Upcoming rides</span></div>
+          <div id="booking-list" class="booking-list"><p class="empty-state">Your scheduled rides will show up here.</p></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-target="home"><span>⌂</span>Home</button>
+        <button class="nav-item" data-target="moments"><span>◉</span>Moments</button>
+        <button class="nav-item" data-target="payment"><span>▤</span>Payment</button>
+        <button class="nav-item" data-target="activity"><span>◷</span>Activity</button>
+        <button class="nav-item" data-target="messages"><span>▱</span>Messages</button>
+      </nav>
+    </div>
+
+    <dialog id="booking-dialog" class="booking-dialog">
+      <form id="booking-form">
+        <div class="dialog-heading">
+          <div><span class="eyebrow">MAKE A PLAN</span><h2>Schedule a ride</h2></div>
+          <button class="close-button" type="button" id="close-dialog" aria-label="Close">×</button>
+        </div>
+        <label class="field-label">Service
+          <select name="service">
+            <option>Ride</option><option>Food</option><option>Mart</option><option>Express</option>
+          </select>
+        </label>
+        <label class="field-label">Pickup
+          <input name="pickup" value="My location" maxlength="120" required>
+        </label>
+        <label class="field-label">Destination
+          <input name="destination" placeholder="Where are you going?" maxlength="120" required>
+        </label>
+        <label class="field-label">Date and time
+          <input name="scheduled_for" type="datetime-local" required>
+        </label>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="submit-button" type="submit">Save my plan</button>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
